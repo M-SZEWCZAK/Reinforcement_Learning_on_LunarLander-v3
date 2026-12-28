@@ -8,8 +8,8 @@ from environments import EnvBuilder
 
 def run_ppo_scenario(space,seed,total_timesteps, n_eval_episodes,base_dir=None):
     root = base_dir if base_dir is not None else Path.cwd()
-    train_log_dir = root / "logs" / f"init_ppo_{space}_seed{seed}" / "train"
-    model_path = root / "models" / f"ppo_{space}_seed{seed}"
+    train_log_dir = root / "logs" / f"main_ppo_{space}_seed_{seed}" / "train"
+    model_path = root / "models" / f"main_ppo_{space}_seed_{seed}"
     model_path.parent.mkdir(parents=True, exist_ok=True)
     builder = EnvBuilder()
     train_env = DummyVecEnv(

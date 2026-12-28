@@ -27,8 +27,8 @@ def run_dqn_scenario(seed, total_timesteps, n_eval_episodes, base_dir=None, spac
 
     root = base_dir if base_dir is not None else Path.cwd()
     root = Path(root)
-    train_log_dir = root / "logs" / f"init_dqn_{space}_seed{seed}" / "train"
-    model_path = root / "models" / f"dqn_{space}_seed{seed}"
+    train_log_dir = root / "logs" / f"main_dqn_{space}_seed_{seed}" / "train"
+    model_path = root / "models" / f"main_dqn_{space}_seed_{seed}"
     model_path.parent.mkdir(parents=True, exist_ok=True)
 
     hyperparams = {**DEFAULT_DQN_KWARGS, **dqn_kwargs}
