@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-def plot_learning_curve_from_log(path):
+def plot_learning_curve_from_log(path,title=None):
     df = pd.read_csv(path, skiprows=1)
 
     timesteps = df["l"].cumsum()
@@ -20,7 +20,10 @@ def plot_learning_curve_from_log(path):
 
     plt.xlabel("Training timesteps")
     plt.ylabel("Episode reward")
-    plt.title("PPO Training Learning Curve")
+    if title is not None:
+        plt.title(title)
+    else:
+        plt.title("PPO Training Learning Curve")
     plt.legend()
     plt.grid()
     plt.show()
