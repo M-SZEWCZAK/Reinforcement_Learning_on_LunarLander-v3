@@ -13,11 +13,9 @@ from environments import EnvBuilder
 import os
 
 
-def optimize_ppo(space,study_name,gravity=-10.0,turbulence_power=1.5,enable_wind=False,wind_power=15.0,max_episode_steps=None,total_timesteps=100000):
+def optimize_ppo(space,study_name,n_trials=10,eval_episodes=2,gravity=-10.0,turbulence_power=1.5,enable_wind=False,wind_power=15.0,max_episode_steps=None,total_timesteps=100000):
     train_seeds = (42, 144, 2137)
     eval_seeds = (1001, 1002, 1003)
-    eval_episodes = 1
-    n_trials = 2
     os.makedirs("results", exist_ok=True)
     storage = "sqlite:///results/optuna.db"
     builder=EnvBuilder()
