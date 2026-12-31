@@ -28,6 +28,7 @@ Reinforcement_Learning_on_LunarLander-v3/
 ├── environments.py               # Reusable LunarLander-v3 environment factory (EnvBuilder)
 ├── algorithm runners/            # Algorithm training and evaluation runners
 ├── initial experiments/          # Checkpoint notebooks, baseline runs, and initial logs
+├── main_experiments/             # Notebooks for main experiments, as well as scripts containing functions used in them, and plots showing training results
 ├── testing/                      # Unit and smoke tests for environment setup & logging
 ├── requirements.txt              # Pinned project dependencies
 └── README.md                     # Project overview, problem definition, and usage
