@@ -55,3 +55,53 @@ def run_ppo_scenario(space,seed,total_timesteps, n_eval_episodes,base_dir=None):
     return returns_arr
 
 
+
+def load_ppo_model(space: str, seed: int, base_dir=None, device: str = "auto"):
+    root = Path(base_dir) if base_dir is not None else Path.cwd()
+    model_path = root / "models" / f"main_ppo_{space}_seed_{seed}.zip"
+    return PPO.load(str(model_path), device=device)
+
+def run_inference(space: str, seed: int, n_episodes: int = 5, base_dir=None):
+    model = load_ppo_model(space=space, seed=seed, base_dir=base_dir)
+    builder = EnvBuilder()
+    env = builder.make_env(space=space, env_idx=0, seed=20_000 + seed, log_dir=None)
+    try:
+        for _ in range(n_episodes):
+            obs, info = env.reset()
+            done = False
+            ep_return = 0.0
+            while not done:
+                action, _ = model.predict(obs, deterministic=True)
+                obs, reward, terminated, truncated, info = env.step(action)
+                ep_return += float(reward)
+                done = terminated or truncated
+            print(f"Episode return: {ep_return:.2f}")
+    finally:
+        env.close()
+def evaluate_model_on_multiple_seeds(model,space,episodes_per_seed=20,eval_seeds=None,verbose=False):
+    builder = EnvBuilder()
+    if eval_seeds is not None:
+        evaluation_seeds=eval_seeds
+    else:
+        evaluation_seeds=[1,13,49,169,1025,2004,2006,25000,45000]
+    ct=0
+    results={seed:[] for seed in evaluation_seeds}
+    for seed in evaluation_seeds:
+        env = builder.make_env(space=space, env_idx=ct, seed=seed, log_dir=None)
+        try:
+            for _ in range(episodes_per_seed):
+                obs, info = env.reset()
+                done = False
+                ep_return = 0.0
+                while not done:
+                    action, _ = model.predict(obs, deterministic=True)
+                    obs, reward, terminated, truncated, info = env.step(action)
+                    ep_return += float(reward)
+                    done = terminated or truncated
+                if verbose:
+                    print(f"Episode return: {ep_return:.2f}")
+                results[seed].append(ep_return)
+        finally:
+            env.close()
+        ct+=1
+    return results
